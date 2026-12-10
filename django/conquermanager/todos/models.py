@@ -1,8 +1,23 @@
 from django.db import models
 
+
 # Create your models here.
 
+class Family(models.Model):
+    name = models.CharField(
+        "Nombre",
+        max_length=100
+    )
+
+    def __str__(self):
+        return self.name
+
 class Person(models.Model):
+    family = models.ManyToManyField(
+        Family
+    )
+    
+    
     first_name = models.CharField(
         "Nombre",
         max_length=30
@@ -24,3 +39,9 @@ class Person(models.Model):
         max_length=9,
         unique=True,
     )
+    
+    def __str__(self):
+        return f"{self.first_name} {self.last_name} ({self.age} años) (Familia/s: {', '.join([f.name for f in self.family.all()])})"
+    
+    class Meta:
+        ordering = ['age']

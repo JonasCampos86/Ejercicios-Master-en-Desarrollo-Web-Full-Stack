@@ -1,0 +1,47 @@
+{% extends "general/layout.html" %}
+
+{% block head_title %} Autores al detalle {% endblock %}
+
+{% block page_title %} Esta es la pagina de autores {% endblock %}
+
+{% block page_content %}
+   {% if autor %}
+    <h2>Nombre del autor: {{ autor.nombre }}</h2>
+    <ul>
+     
+        <li>Nacionalidad: {{ autor.nacionalidad }}  </li>
+        <li>Fecha de nacimiento: {{ autor.fecha_nacimiento }}</li>
+
+    </ul>
+    <p><a href="{% url 'books:autores_list' %}">Volver a la lista de autores</a></p>
+    
+    {% else %}
+      <p>Autor no encontrado. Prueba otra vez en <a href="{% url 'books:autores_list' %}">la lista de autores</a>.</p>
+    {% endif %}
+{% endblock %}  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

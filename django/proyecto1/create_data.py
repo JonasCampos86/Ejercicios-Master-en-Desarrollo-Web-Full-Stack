@@ -1,4 +1,4 @@
-from coleccion.models import Editorial, Autor, Libro
+from books.models import Editorial, Autor, Libro
 from datetime import date
 
 editoriales = [

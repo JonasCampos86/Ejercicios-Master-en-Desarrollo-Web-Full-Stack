@@ -16,7 +16,17 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
+from django.urls import include, path
+from debug_toolbar.toolbar import debug_toolbar_urls
 
-urlpatterns = [
-    path('admin/', admin.site.urls),
-]
+from .views import home_view, contacto_view
+
+
+
+urlpatterns = [ 
+    path("", home_view),
+    path("home/", home_view, name="home"),
+    path("books/", include('books.urls', namespace='books')), # include the urls from the books app
+    path("contacta-con-nosotros/", contacto_view, name="contacto"),
+    path('admin/', admin.site.urls), # admin site
+] + debug_toolbar_urls()

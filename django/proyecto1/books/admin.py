@@ -1,5 +1,5 @@
 from django.contrib import admin
-from coleccion.models import Libro, Editorial, Autor
+from books.models import Libro, Editorial, Autor
 
 # Register your models here.
 
